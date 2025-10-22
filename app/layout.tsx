@@ -1,18 +1,42 @@
 import { DraftAlert } from "@/components/misc/DraftAlert"
-import { HeaderNav } from "@/components/navigation/HeaderNav"
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
+import Head from 'next/head';
+import { Montserrat, Lato } from 'next/font/google'
+import localFont from 'next/font/local'
 
 import "@/styles/globals.css"
 
+const montserrat = Montserrat({
+  subsets: ['latin'],
+  weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
+  style: ['normal', 'italic'],
+  display: 'swap',
+  variable: '--font-montserrat',
+})
+
+const lato = Lato({
+  subsets: ['latin'],
+  weight: ['100', '300', '400', '700', '900'],
+  style: ['normal', 'italic'],
+  display: 'swap',
+  variable: '--font-lato',
+})
+
+// const brushScript = localFont({
+//   src: '../public/fonts/brush-script-mt-regular.ttf',
+//   display: 'swap',
+//   variable: '--font-brush-script',
+// })
+
 export const metadata: Metadata = {
   title: {
-    default: "Next.js for Drupal",
-    template: "%s | Next.js for Drupal",
+    default: "The Scoop On Port Alberni",
+    template: "%s | The Scoop On Port Alberni",
   },
-  description: "A Next.js site powered by a Drupal backend.",
+  description: "The Scoop On Port Alberni",
   icons: {
-    icon: "/favicon.ico",
+    icon: "/fav.svg",
   },
 }
 
@@ -24,12 +48,16 @@ export default function RootLayout({
   children: ReactNode
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${montserrat.variable} ${lato.variable}`}>
+      <Head>
+        <title>The Scoop On Port Alberni</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charSet="UTF-8" />
+      </Head>
       <body>
         <DraftAlert />
-        <div className="max-w-screen-md px-6 mx-auto">
-          <HeaderNav />
-          <main className="container py-10 mx-auto">{children}</main>
+        <div>
+          <main>{children}</main>
         </div>
       </body>
     </html>
