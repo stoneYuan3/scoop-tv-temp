@@ -141,6 +141,13 @@ export default function YouTubePlaylistPlayer({
       {/* YouTube Player */}
       <div id="yt-player" className="w-[70.052vw] h-[38.333vw]" />
 
+      {/* Loading Overlay - hides YouTube's default play button */}
+      {!isReady && (
+        <div className="absolute inset-0 bg-black flex items-center justify-center">
+          <div className="text-white text-xl">Loading...</div>
+        </div>
+      )}
+
       {/* Overlay Controls */}
       {isReady && (
         <div
