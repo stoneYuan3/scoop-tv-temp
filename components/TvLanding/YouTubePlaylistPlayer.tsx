@@ -26,6 +26,7 @@ export default function YouTubePlaylistPlayer({
   const [isReady, setIsReady] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [centerPressCount, setCenterPressCount] = useState(0);
+  const [showHint, setShowHint] = useState(true);
 
   useEffect(() => {
     const initPlayer = () => {
@@ -98,12 +99,14 @@ export default function YouTubePlaylistPlayer({
       if (event.keyCode === 179 || event.code === "MediaPlayPause" ||
           event.key === "Enter" || event.keyCode === 13) {
         // Track center button presses
-        const newCount = centerPressCount + 1;
-        setCenterPressCount(newCount);
+        if (showHint) {
+          const newCount = centerPressCount + 1;
+          setCenterPressCount(newCount);
 
-        // Reset counter after 5 presses
-        if (newCount >= 5) {
-          setCenterPressCount(0);
+          // Hide hint permanently after 5 presses
+          if (newCount >= 5) {
+            setShowHint(false);
+          }
         }
 
         handlePlayPause();
@@ -125,7 +128,7 @@ export default function YouTubePlaylistPlayer({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isPlaying, centerPressCount]);
+  }, [isPlaying, centerPressCount, showHint]);
 
   const handlePlayPause = () => {
     if (!playerRef.current) return;
@@ -159,7 +162,7 @@ export default function YouTubePlaylistPlayer({
       )}
 
       {/* Hint - Press center button 5 times */}
-      {isReady && centerPressCount < 5 && (
+      {isReady && showHint && (
         <div className="absolute top-4 left-4 bg-black/70 text-white px-4 py-2 rounded">
           Press center button 5 times to play ({centerPressCount}/5)
         </div>
