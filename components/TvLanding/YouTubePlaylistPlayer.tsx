@@ -25,6 +25,7 @@ export default function YouTubePlaylistPlayer({
   const playerRef = useRef<any>(null);
   const [isReady, setIsReady] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
 
   useEffect(() => {
     const initPlayer = () => {
@@ -33,7 +34,7 @@ export default function YouTubePlaylistPlayer({
         width,
         playerVars: {
           autoplay: 1,            // start automatically
-          mute: 1,                // avoid autoplay restrictions
+          mute: 1,                // start muted to avoid autoplay restrictions
           rel: 0,                 // don't show related videos at the end
           modestbranding: 1,      // minimal YouTube branding
           controls: 0,            // hide default player controls
@@ -93,6 +94,12 @@ export default function YouTubePlaylistPlayer({
   // Handle Fire TV remote keys
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
+      // Auto-unmute on first interaction
+      if (isMuted && playerRef.current) {
+        playerRef.current.unMute();
+        setIsMuted(false);
+      }
+
       // Play/Pause: Play/Pause button OR Center/Select button
       if (event.keyCode === 179 || event.code === "MediaPlayPause" ||
           event.key === "Enter" || event.keyCode === 13) {
@@ -115,7 +122,7 @@ export default function YouTubePlaylistPlayer({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isPlaying]);
+  }, [isPlaying, isMuted]);
 
   const handlePlayPause = () => {
     if (!playerRef.current) return;
@@ -145,6 +152,13 @@ export default function YouTubePlaylistPlayer({
       {!isReady && (
         <div className="absolute inset-0 bg-black flex items-center justify-center">
           <div className="text-white text-xl">Loading...</div>
+        </div>
+      )}
+
+      {/* Muted indicator - shows until first interaction */}
+      {isReady && isMuted && (
+        <div className="absolute top-4 left-4 bg-black/70 text-white px-4 py-2 rounded">
+          Press any button for audio
         </div>
       )}
 
