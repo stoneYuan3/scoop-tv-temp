@@ -32,7 +32,8 @@ export const TvLandingBlock = async ({ useVw }: {
             <div className='flex flex-col max-w-[72.5vw] gap-[1.563vw]'>
                 <div className='w-full tv__blockBg_youtube max-h-[40.781vw] p-[1.208vw]' id='player'>
 
-                    <div className='w-[70.052vw] h-[38.333vw]'>
+                    <div className='w-[70.052vw] h-[38.333vw] relative'>
+                        <h2 className="absolute z-10 opacity-50 bottom-[20px] text-white">TESTING</h2>
                         <YouTubePlaylistPlayer playlistId='PLFBc1ES_84pz0tBszEbgPyu4T8dchLt51' />
                     </div>
 
