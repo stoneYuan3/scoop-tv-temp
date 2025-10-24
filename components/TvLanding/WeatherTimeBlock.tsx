@@ -40,11 +40,11 @@ export const Weather = ({ useVw }: {
     return (
         <div className={`flex flex-row text-white items-center gap-[0.55vw]`}>
             <p className={`text-[1.55vw]`}>{Math.round(weather.temp)}°C</p>
-            <img
+            {/* <img
                 className={`h-auto w-[1.875vw]`}
                 src={`http://openweathermap.org/img/wn/${weather.icon}@2x.png`}
                 alt="Weather icon"
-            />
+            /> */}
         </div>
     )
 }
