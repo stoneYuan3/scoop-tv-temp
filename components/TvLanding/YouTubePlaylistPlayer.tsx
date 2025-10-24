@@ -33,7 +33,7 @@ export default function YouTubePlaylistPlayer({
         width,
         playerVars: {
           autoplay: 1,            // start automatically
-          mute: 0,                // avoid autoplay restrictions
+          mute: 1,                // avoid autoplay restrictions
           rel: 0,                 // don't show related videos at the end
           modestbranding: 1,      // minimal YouTube branding
           controls: 0,            // hide default player controls
