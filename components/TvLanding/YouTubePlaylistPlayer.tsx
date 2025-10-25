@@ -25,8 +25,8 @@ export default function YouTubePlaylistPlayer({
   const playerRef = useRef<any>(null);
   const [isReady, setIsReady] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [centerPressCount, setCenterPressCount] = useState(0);
-  const [showHint, setShowHint] = useState(true);
+  // const [centerPressCount, setCenterPressCount] = useState(0);
+  // const [showHint, setShowHint] = useState(true);
 
   useEffect(() => {
     const initPlayer = () => {
@@ -94,25 +94,8 @@ export default function YouTubePlaylistPlayer({
 
   // Handle Fire TV remote keys
   useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      // Down arrow: Count presses to start playing (5 times required)
-      if (event.key === "ArrowDown") {
-        if (showHint) {
-          const newCount = centerPressCount + 1;
-          setCenterPressCount(newCount);
 
-          // Start playing after 5 presses
-          if (newCount >= 5) {
-            setShowHint(false);
-            if (playerRef.current && !isPlaying) {
-              playerRef.current.playVideo();
-              setIsPlaying(true);
-            }
-          }
-        }
-        event.preventDefault();
-        return;
-      }
+    const handleKeyDown = (event: KeyboardEvent) => {
 
       // Play/Pause: Play/Pause button OR Center/Select button
       if (event.keyCode === 179 || event.code === "MediaPlayPause" ||
@@ -136,7 +119,7 @@ export default function YouTubePlaylistPlayer({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isPlaying, centerPressCount, showHint]);
+  }, [isPlaying]);
 
   const handlePlayPause = () => {
     if (!playerRef.current) return;
@@ -166,13 +149,6 @@ export default function YouTubePlaylistPlayer({
       {!isReady && (
         <div className="absolute inset-0 bg-black flex items-center justify-center">
           <div className="text-white text-xl">Loading...</div>
-        </div>
-      )}
-
-      {/* Hint - Press down button 5 times */}
-      {isReady && showHint && (
-        <div className="absolute top-4 left-4 bg-black/70 text-white px-4 py-2 rounded">
-          Press DOWN ↓ 5 times to play ({centerPressCount}/5)
         </div>
       )}
 
