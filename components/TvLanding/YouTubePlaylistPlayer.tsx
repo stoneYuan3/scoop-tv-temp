@@ -25,8 +25,6 @@ export default function YouTubePlaylistPlayer({
   const playerRef = useRef<any>(null);
   const [isReady, setIsReady] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
-  // const [centerPressCount, setCenterPressCount] = useState(0);
-  // const [showHint, setShowHint] = useState(true);
 
   useEffect(() => {
     const initPlayer = () => {

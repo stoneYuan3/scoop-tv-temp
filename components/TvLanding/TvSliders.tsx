@@ -1,5 +1,6 @@
 'use client'
 import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay } from 'swiper/modules';
 import "swiper/css";
 
 
@@ -7,11 +8,14 @@ export const TextSlider = ({ data, useVw }: {
     data: any,
     useVw: boolean
 }) => {
-    {/* <h3 className="text-[1.563vw]">Port Alberni’s Waterfront Revival Underway</h3> */ }
-    {/* <p className="text-[1.042vw]">Lorem ipsum dolor sit amet consectetur. Vestibulum egestas enim convallis id imperdiet blandit. Pellentesque quis nulla mauris id. Aliquam sit turpis ullamcorper orci amet faucibus tempor. Aliquet sollicitudin ullamcorper mauris diam lorem sagittis tincidunt proin. Nibh aliquet amet sed arcu.</p> */ }
     return (
         <Swiper
             slidesPerView={'auto'}
+            modules={[Autoplay]}
+            autoplay={{
+                delay: 10000,
+                disableOnInteraction: false,
+            }}
         >
             {
                 data.map((value: any, i: number) => {

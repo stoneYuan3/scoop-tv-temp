@@ -33,7 +33,6 @@ export const TvLandingBlock = async ({ useVw }: {
                 <div className='w-full tv__blockBg_youtube max-h-[40.781vw] p-[1.208vw]' id='player'>
 
                     <div className='w-[70.052vw] h-[38.333vw] relative'>
-                        <h2 className="absolute z-10 opacity-50 bottom-[20px] text-white">TESTING</h2>
                         <YouTubePlaylistPlayer playlistId='PLFBc1ES_84pz0tBszEbgPyu4T8dchLt51' />
                     </div>
 
@@ -49,7 +48,6 @@ export const TvLandingBlock = async ({ useVw }: {
                 {/* </Link> */}
                 <div className='flex flex-col w-full h-[41.995vw] max-h-screen pt-[1.667vw] pl-[1.667vw] pr-[1.667vw] tv__blockBg'>
                     <div className='w-full h-[32.292vw] overflow-hidden'>
-                        {/* <img alt='ad' className='w-full h-full' src='images/sponsor.png' /> */}
                         <AdSlider className='w-full h-full' data={adSlider} />
                     </div>
                     <div className='flex flex-row m-auto py-[1.667vw] gap-[1.217vw]'>
