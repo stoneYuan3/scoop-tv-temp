@@ -141,7 +141,7 @@ export default function YouTubePlaylistPlayer({
   return (
     <div className="relative flex flex-col items-center">
       {/* YouTube Player */}
-      <div id="yt-player" className="w-[70.052vw] h-[38.333vw]" />
+      <div id="yt-player" className="w-[68vw] h-[38.333vw] m-auto" />
 
       {/* Loading Overlay - hides YouTube's default play button */}
       {!isReady && (
