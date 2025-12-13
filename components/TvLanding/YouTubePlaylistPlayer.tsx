@@ -41,7 +41,8 @@ export default function YouTubePlaylistPlayer({
           fs: 0,                  // remove fullscreen button
           iv_load_policy: 3,      // hide annotations & cards
           cc_load_policy: 1,      // show captions by default
-          playsinline: 1          // avoid forcing fullscreen on mobile
+          playsinline: 1,          // avoid forcing fullscreen on mobile
+          loop: 1
         },
         events: {
           onReady: (event: any) => {
@@ -51,6 +52,7 @@ export default function YouTubePlaylistPlayer({
               index: 0,
               suggestedQuality: "hd720",
             });
+            event.target.setLoop(true);
             setIsReady(true);
             setIsPlaying(true);
           },
