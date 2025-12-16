@@ -3,6 +3,7 @@
 // reference: https://chatgpt.com/share/68d71b1c-b0b4-800c-9c47-3893a5f4c165
 
 import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 
 declare global {
   interface Window {
@@ -26,6 +27,10 @@ export default function YouTubePlaylistPlayer({
   const [isReady, setIsReady] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
 
+  const searchParams = useSearchParams();
+  const muted = searchParams.get('muted') === 'true';
+  console.log(muted)
+  
   useEffect(() => {
     const initPlayer = () => {
       playerRef.current = new window.YT.Player("yt-player", {
