@@ -3,7 +3,6 @@
 // reference: https://chatgpt.com/share/68d71b1c-b0b4-800c-9c47-3893a5f4c165
 
 import { useEffect, useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
 
 declare global {
   interface Window {
@@ -16,20 +15,18 @@ interface Props {
   playlistId: string;
   width?: string;
   height?: string;
+  muted?: boolean;
 }
 
 export default function YouTubePlaylistPlayer({
   playlistId,
   width = "100%",
   height = "100%",
+  muted
 }: Props) {
   const playerRef = useRef<any>(null);
   const [isReady, setIsReady] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
-
-  const searchParams = useSearchParams();
-  const muted = searchParams.get('muted') === 'true';
-  console.log(muted)
   
   useEffect(() => {
     const initPlayer = () => {

@@ -7,9 +7,7 @@ type WeatherData = {
     icon: string;
 };
 //ref: https://claude.ai/share/44d2cb66-52f5-4dfe-8878-0918a9732462
-export const Weather = ({ useVw }: {
-    useVw: boolean
-}) => {
+export const Weather = () => {
     const [weather, setWeather] = useState<WeatherData | null>(null);
 
     useEffect(() => {
@@ -49,9 +47,7 @@ export const Weather = ({ useVw }: {
     )
 }
 
-export const Clock = ({ useVw }: {
-    useVw: boolean
-}) => {
+export const Clock = () => {
 
     //ref: https://chatgpt.com/share/6815204e-6d84-800c-9dd6-eb5a2d05378a
     const [time, setTime] = useState<string>("")

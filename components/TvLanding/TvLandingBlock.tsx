@@ -4,8 +4,8 @@ import { drupal } from "@/lib/drupal"
 import { TextSlider, AdSlider } from "./TvSliders";
 import YouTubePlaylistPlayer from "./YouTubePlaylistPlayer";
 
-export const TvLandingBlock = async ({ useVw }: {
-    useVw: boolean
+export const TvLandingBlock = async ({ muted }: {
+    muted: boolean
 }) => {
 
     const TvLandingFields = await drupal.getResourceByPath("/tv", {
@@ -33,12 +33,12 @@ export const TvLandingBlock = async ({ useVw }: {
                 <div className='w-full tv__blockBg_youtube max-h-[40.781vw] p-[1.208vw]' id='player'>
 
                     <div className='w-[68vw] h-[38.333vw] relative m-auto'>
-                        <YouTubePlaylistPlayer playlistId='PLFBc1ES_84pz0tBszEbgPyu4T8dchLt51' />
+                        <YouTubePlaylistPlayer muted={muted} playlistId='PLFBc1ES_84pz0tBszEbgPyu4T8dchLt51' />
                     </div>
 
                 </div>
                 <div className='w-full flex flex-col text-white tv__blockBg h-[9.698vw] gap-[0.75vw] p-[1.667vw]'>
-                    <TextSlider data={textSlider} useVw={useVw} />
+                    <TextSlider data={textSlider} />
                 </div>
             </div>
             <div className='flex flex-col gap-[0.521vw] max-w-[21.563vw]'>
@@ -51,8 +51,8 @@ export const TvLandingBlock = async ({ useVw }: {
                         <AdSlider className='w-full h-full' data={adSlider} />
                     </div>
                     <div className='flex flex-row m-auto py-[1.667vw] gap-[1.217vw]'>
-                        <Weather useVw={useVw} />
-                        <Clock useVw={useVw} />
+                        <Weather />
+                        <Clock />
                     </div>
                 </div>
             </div>

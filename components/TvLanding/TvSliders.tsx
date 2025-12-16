@@ -4,9 +4,8 @@ import { Autoplay } from 'swiper/modules';
 import "swiper/css";
 
 
-export const TextSlider = ({ data, useVw }: {
+export const TextSlider = ({ data }: {
     data: any,
-    useVw: boolean
 }) => {
     return (
         <Swiper
