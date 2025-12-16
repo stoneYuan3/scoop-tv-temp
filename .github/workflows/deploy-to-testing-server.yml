@@ -1,12 +1,9 @@
-name: Deploy to cPanel on Content Update
+name: Deploy to Testing Server
 
 on:
-  repository_dispatch:
-    types: [content_updated]
   push:
     branches: [ test ]
-  workflow_dispatch:
-
+    
 concurrency:
   group: deploy-to-cpanel
   cancel-in-progress: true
