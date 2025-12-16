@@ -10,6 +10,7 @@ export const TextSlider = ({ data, useVw }: {
 }) => {
     return (
         <Swiper
+            className="max-w-[67vw]"
             slidesPerView={'auto'}
             modules={[Autoplay]}
             autoplay={{
