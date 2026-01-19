@@ -37,6 +37,11 @@ export const AdSlider = ({ data }: any) => {
         <Swiper
             slidesPerView={'auto'}
             className="h-full"
+            modules={[Autoplay]}
+            autoplay={{
+                delay: 10000,
+                disableOnInteraction: false,
+            }}            
         >
             {
                 data.map((value: any, i: number) => {
