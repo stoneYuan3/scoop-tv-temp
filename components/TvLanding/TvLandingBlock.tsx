@@ -37,7 +37,7 @@ export const TvLandingBlock = async ({ muted }: {
                     </div>
 
                 </div>
-                <div className='w-full flex flex-col text-white tv__blockBg h-[9.698vw] gap-[0.75vw] p-[1.667vw]'>
+                <div className='w-full flex flex-col text-white tv__blockBg h-[9.698vw] gap-[0.75vw] p-[1.35vw]'>
                     <TextSlider data={textSlider} />
                 </div>
             </div>

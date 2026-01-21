@@ -22,7 +22,7 @@ export const TextSlider = ({ data }: {
                     return (
                         <SwiperSlide key={i} className="flex flex-col">
                             <h5 className={`text-[1.563vw]`}>{value.info}</h5>
-                            <div className={`tv__text_slider text-[1.042vw]`} dangerouslySetInnerHTML={{ __html: value.body.value }}></div>
+                            <div className={`tv__text_slider text-[1.5vw]`} dangerouslySetInnerHTML={{ __html: value.body.value }}></div>
                         </SwiperSlide>
                     )
                 })
