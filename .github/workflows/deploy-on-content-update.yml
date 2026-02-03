@@ -13,6 +13,7 @@ concurrency:
 
 jobs:
   build-and-deploy:
+    if: vars.DEPLOY_TARGET == 'production'
     runs-on: ubuntu-latest
     
     steps:
