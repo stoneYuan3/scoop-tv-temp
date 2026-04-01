@@ -11,7 +11,7 @@ const nextConfig = {
       },
     ],
   },
-  output: 'export', // for cpanel hosting, testingZ
+  // output: 'export', // for cpanel hosting, testingZ
   trailingSlash: true,
   eslint: {
     ignoreDuringBuilds: true,
